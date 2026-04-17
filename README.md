@@ -1,17 +1,64 @@
-# React + Vite
+# FutureX Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite frontend for the FutureX idea feasibility workflow.
 
-Currently, two official plugins are available:
+The app lets users:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- submit a startup idea for feasibility analysis
+- answer follow-up clarification questions
+- review the generated report
+- ask Q&A follow-up questions on the same conversation
 
-## React Compiler
+## Backend
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The frontend is configured to use this hosted backend by default:
 
-## Expanding the ESLint configuration
+`https://krrishbabu-futurex-aii.hf.space`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# futurex-frontend
+API requests are sent to:
+
+- `/api/chat`
+- `/api/qa`
+- `/api/qa/graph`
+
+## Environment Variable
+
+You can override the backend URL with a Vite environment variable:
+
+```env
+VITE_API_BASE_URL=https://krrishbabu-futurex-aii.hf.space
+```
+
+If `VITE_API_BASE_URL` is not set, the app falls back to the Hugging Face Space URL above.
+
+## Local Development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Create a `.env` file if you want to point the frontend at a different backend:
+
+```env
+VITE_API_BASE_URL=https://your-backend-url
+```
+
+## Production Build
+
+```bash
+npm run build
+```
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
